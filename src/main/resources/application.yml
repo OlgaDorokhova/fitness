@@ -13,8 +13,31 @@ spring:
     username: postgres
     password: admin
     driver-class-name: org.postgresql.Driver
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000 # 1 час в миллисекундах
+      cache-null-values: false
+      use-key-prefix: true
+      key-prefix: "fitness:"
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
 
 server:
-  port: 8084
+  port: 8080
   servlet:
     contextPath: /fitness
+
+logging:
+  level:
+    org.springframework.cache: TRACE
+    com.Fitness.service: DEBUG
